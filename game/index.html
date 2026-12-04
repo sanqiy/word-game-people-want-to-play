@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chainwords — Word Dominoes</title>
+<link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+<div id="app">
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">★</span>
+      <span class="brand-name">CHAINWORDS</span>
+      <span class="brand-sub">Word Dominoes</span>
+    </div>
+    <div class="stats" aria-label="Score and moves">
+      <div class="stat"><span class="stat-label">SCORE</span><span class="stat-value" id="score">0</span></div>
+      <div class="stat"><span class="stat-label">MOVES</span><span class="stat-value" id="moves">12</span></div>
+      <div class="stat"><span class="stat-label">COMBO</span><span class="stat-value" id="combo">×1</span></div>
+      <div class="stat"><span class="stat-label">BEST</span><span class="stat-value" id="best">0</span></div>
+    </div>
+  </header>
+
+  <section class="progress" aria-label="Word length progress">
+    <div class="progress-labels"><span>SEED</span><span class="progress-goal">★ 8 LETTERS WINS</span><span>12</span></div>
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div><div class="progress-winmark" title="Win at 8 letters"></div></div>
+    <div class="progress-word"><span id="lengthNow">3</span> letters — <span id="lengthNote">grow your word to 8</span></div>
+  </section>
+
+  <main class="board">
+    <div class="word-row" id="wordRow" aria-label="Your word"></div>
+    <div class="end-buttons" id="endButtons"></div>
+    <p class="message" id="message" role="status" aria-live="polite"></p>
+    <div class="rack-label">YOUR TILES — click one, then pick an end</div>
+    <div class="rack" id="rack" aria-label="Tile rack"></div>
+    <div class="controls">
+      <button type="button" id="hintBtn" title="Hint (H) — costs 20 points">💡 Hint −20</button>
+      <button type="button" id="swapBtn" title="Swap (S) — costs 1 move">⇄ Swap · 1 move</button>
+      <button type="button" id="finishBtn" title="Finish (F)">Finish</button>
+      <button type="button" id="newBtn" title="New game (N)">↻ New game</button>
+      <button type="button" id="howBtn" title="How to play (?)">? How to play</button>
+    </div>
+    <ol class="history" id="history" aria-label="Words built so far"></ol>
+  </main>
+
+  <footer class="foot">No install · No network · One word, grown tile by tile · Built for make.fun</footer>
+</div>
+
+<div class="overlay" id="howto" role="dialog" aria-modal="true" aria-labelledby="howtoTitle">
+  <div class="panel">
+    <h1 id="howtoTitle">★ CHAINWORDS</h1>
+    <p class="tagline">Word Dominoes — grow <strong>one</strong> word, tile by tile.</p>
+    <h2>The twist</h2>
+    <p>Each tile is a chunk of letters that <strong>dovetails</strong> onto either end of your word, like a domino: the letters must match where they join, and the shared letter is written only once. Every step must leave a <strong>real word</strong>.</p>
+    <p class="example"><span class="ex-word">BOOK</span> + <span class="ex-tile">KING</span> → <span class="ex-word">BOOKING</span> &nbsp;·&nbsp; + <span class="ex-tile">GS</span> → <span class="ex-word">BOOKINGS</span> 🏆</p>
+    <h2>Rules</h2>
+    <ul>
+      <li>You start from a short <strong>seed word</strong>. Click a tile, then click <strong>◀ left</strong> or <strong>right ▶</strong> to dovetail it onto that end.</li>
+      <li>A tile joins only when its first (or last) letter matches the word's end letter, and the result is a real word. Bad joins are refused, with the reason shown.</li>
+      <li><strong>Reach 8 letters to win.</strong> 10+ letters: Master Builder. 12+: Word Legend.</li>
+      <li><strong>12 moves:</strong> placing a tile costs 1, swapping for a fresh tile costs 1, a hint costs 20 points.</li>
+      <li><strong>Combos:</strong> placing several turns in a row without swapping earns bonus points; long tiles earn more. The deck is kind — fresh tiles usually fit — but a short plural can dead-end you, so plan for the long chain.</li>
+    </ul>
+    <p class="controls-text"><strong>Controls:</strong> <kbd>1</kbd>–<kbd>6</kbd> select a tile · <kbd>←</kbd>/<kbd>→</kbd> place it left/right · <kbd>H</kbd> hint · <kbd>S</kbd> swap · <kbd>F</kbd> finish · <kbd>N</kbd> new game · mouse: click everything.</p>
+    <button type="button" class="big" id="startBtn">▶ Start playing</button>
+  </div>
+</div>
+
+<div class="overlay hidden" id="endScreen" role="dialog" aria-modal="true" aria-labelledby="endTitle">
+  <div class="panel">
+    <h1 id="endTitle">🏆 Wordsmith!</h1>
+    <p class="tagline" id="endLine">Your word is BOOKINGS — 8 letters.</p>
+    <div class="final-word" id="finalWord" aria-label="Final word"></div>
+    <dl class="breakdown" id="breakdown"></dl>
+    <div class="end-stats" id="endStats"></div>
+    <button type="button" class="big" id="againBtn">↻ Play again</button>
+  </div>
+</div>
+
+<p id="status" class="sr-only" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
